@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoGreens - Coming Soon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 4rem;
+            background: rgba(45, 60, 65, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        .coming-soon-btn {
+            padding: 0.75rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: default;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2d3c41 0%, #3a4d54 50%, #2d3c41 100%);
+            display: flex;
+            align-items: center;
+            padding: 6rem 4rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.3));
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            gap: 4rem;
+            z-index: 1;
+        }
+
+        .hero-left {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-left h1 {
+            font-size: 4.5rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-left p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .cta-btn {
+            padding: 1rem 3rem;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 50px;
+            color: #f5f5f5;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .hero-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .product-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.4));
+            transform: rotate(-5deg);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: rotate(-5deg) translateY(0px);
+            }
+            50% {
+                transform: rotate(-5deg) translateY(-20px);
+            }
+        }
+
+        /* Features Bar */
+        .features-bar {
+            background: #f5f2e8;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4rem;
+            color: #2d3c41;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .separator {
+            font-size: 0.8rem;
+            opacity: 0.4;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            background: #f9f9f9;
+            padding: 6rem 4rem;
+        }
+
+        .benefits-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .benefits-left {
+            position: sticky;
+            top: 120px;
+        }
+
+        .benefits-left h2 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+        }
+
+        .benefits-left p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #666;
+            margin-bottom: 2.5rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .benefits-left .cta-btn {
+            background: rgba(45, 60, 65, 0.1);
+            color: #2d3c41;
+            border: 1px solid rgba(45, 60, 65, 0.2);
+        }
+
+        .benefits-left .cta-btn:hover {
+            background: rgba(45, 60, 65, 0.15);
+        }
+
+        .benefits-left-image {
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .benefits-left-image img {
+            width: 100%;
+            max-width: 400px;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.15));
+        }
+
+        .benefits-right {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s, opacity 0.6s ease-out;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .benefit-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .benefit-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            background: #2d3c41;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+
+        .benefit-card p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #666;
+            font-family: 'Arial', sans-serif;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefit-image {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 100%);
+        }
+
+        .benefit-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Benefits Icons Section */
+        .benefits-icons-section {
+            background: #e8e4d8;
+            padding: 4rem 4rem 6rem;
+        }
+
+        .benefits-icons-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .benefit-icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            flex: 1;
+            min-width: 180px;
+            max-width: 220px;
+        }
+
+        .benefit-icon-circle {
+            width: 100px;
+            height: 100px;
+            background: #2d3c41;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+
+        .benefit-icon-circle:hover {
+            transform: scale(1.1);
+        }
+
+        .benefit-icon-circle svg {
+            width: 50px;
+            height: 50px;
+            stroke: white;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .benefit-icon-item h3 {
+            font-size: 1.15rem;
+            color: #2d3c41;
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+        }
+
+        /* One Scoop Section */
+        .one-scoop-section {
+            background: white;
+            padding: 6rem 4rem;
+            text-align: center;
+        }
+
+        .one-scoop-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .one-scoop-container h2 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+        }
+
+        .one-scoop-container p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #666;
+            margin-bottom: 3rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .one-scoop-container .cta-btn {
+            background: white;
+            color: #2d3c41;
+            border: 1px solid rgba(45, 60, 65, 0.3);
+        }
+
+        .one-scoop-container .cta-btn:hover {
+            background: #f5f5f5;
+        }
+
+        /* Comparison Table Section */
+        .comparison-section {
+            background: #f9f9f9;
+            padding: 6rem 4rem;
+        }
+
+        .comparison-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            background: white;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .comparison-header-cell {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .comparison-header-cell:first-child {
+            text-align: left;
+            background: white;
+            color: #1a1a1a;
+        }
+
+        .comparison-header-cell.neogreens-col {
+            background: #2d3c41;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-cell {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .comparison-cell:first-child {
+            justify-content: flex-start;
+            color: #333;
+            font-size: 1.05rem;
+        }
+
+        .comparison-cell:nth-child(2) {
+            background: #f5f2e8;
+        }
+
+        .check-icon {
+            width: 28px;
+            height: 28px;
+            background: #6db16d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .cross-icon {
+            width: 28px;
+            height: 28px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-weight: bold;
+        }
+
+        /* Lifestyle Hero Section */
+        .lifestyle-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .lifestyle-left {
+            background: #2d3c41;
+            padding: 6rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .lifestyle-left h2 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: white;
+            letter-spacing: -1px;
+        }
+
+        .lifestyle-left p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 3rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .lifestyle-left .cta-btn {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .lifestyle-left .cta-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .lifestyle-right {
+            background: linear-gradient(135deg, #d8d8d8 0%, #e8e8e8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lifestyle-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: white;
+            padding: 6rem 4rem;
+            overflow: hidden;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .testimonials-header h2 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+        }
+
+        .testimonials-header p {
+            font-size: 1.15rem;
+            color: #666;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .testimonials-carousel {
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials-track {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 1rem 0;
+        }
+
+        .testimonials-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 2.5rem;
+            min-width: 350px;
+            flex-shrink: 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: #d0d0d0;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-text h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            letter-spacing: -0.3px;
+        }
+
+        .testimonial-text p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #666;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6db16d 0%, #5a9b5a 100%);
+            overflow: hidden;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-name {
+            font-size: 1.05rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #2d3c41;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: #3a4d54;
+            transform: scale(1.1);
+        }
+
+        /* Final CTA Section */
+        .final-cta-section {
+            background: linear-gradient(135deg, #e8e4d8 0%, #f5f2e8 100%);
+            padding: 6rem 4rem;
+            text-align: center;
+        }
+
+        .final-cta-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .final-cta-left {
+            text-align: left;
+        }
+
+        .final-cta-left h2 {
+            font-size: 3rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+        }
+
+        .final-cta-left p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #666;
+            margin-bottom: 2.5rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .final-cta-left .cta-btn {
+            background: rgba(45, 60, 65, 0.1);
+            color: #2d3c41;
+            border: 1px solid rgba(45, 60, 65, 0.2);
+        }
+
+        .final-cta-left .cta-btn:hover {
+            background: rgba(45, 60, 65, 0.15);
+        }
+
+        .final-cta-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .final-cta-right svg {
+            width: 100%;
+            max-width: 300px;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.15));
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3c41;
+            color: white;
+            padding: 4rem 4rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .footer-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: opacity 0.3s;
+        }
+
+        .footer-nav a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: transform 0.3s;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 970px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-left h1 {
+                font-size: 3.5rem;
+            }
+
+            .product-image {
+                max-width: 400px;
+            }
+
+            .features-bar {
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+
+            .benefits-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .benefits-left {
+                position: relative;
+                top: 0;
+            }
+
+            .benefits-left h2 {
+                font-size: 2.8rem;
+            }
+
+            .benefits-section {
+                padding: 4rem 2rem;
+            }
+
+            .benefit-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .benefits-icons-container {
+                gap: 2rem;
+            }
+
+            .one-scoop-container h2 {
+                font-size: 2.8rem;
+            }
+
+            .comparison-header,
+            .comparison-row {
+                grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+            }
+
+            .comparison-header-cell,
+            .comparison-cell {
+                padding: 1rem;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 2rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .coming-soon-btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 5rem 2rem 2rem;
+            }
+
+            .hero-left h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-left p {
+                font-size: 1.1rem;
+            }
+
+            .features-bar {
+                padding: 1.5rem 2rem;
+                gap: 1.5rem;
+            }
+
+            .feature {
+                font-size: 0.95rem;
+            }
+
+            .benefits-section {
+                padding: 4rem 2rem;
+            }
+
+            .benefits-left h2 {
+                font-size: 2.2rem;
+            }
+
+            .benefit-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .benefits-icons-section {
+                padding: 3rem 2rem;
+            }
+
+            .benefits-icons-container {
+                gap: 2rem;
+            }
+
+            .benefit-icon-item {
+                min-width: 140px;
+            }
+
+            .benefit-icon-circle {
+                width: 80px;
+                height: 80px;
+            }
+
+            .benefit-icon-circle svg {
+                width: 40px;
+                height: 40px;
+            }
+
+            .benefit-icon-item h3 {
+                font-size: 1rem;
+            }
+
+            .one-scoop-section {
+                padding: 4rem 2rem;
+            }
+
+            .one-scoop-container h2 {
+                font-size: 2.2rem;
+            }
+
+            .comparison-section {
+                padding: 4rem 2rem;
+            }
+
+            .comparison-table {
+                overflow-x: auto;
+            }
+
+            .comparison-header,
+            .comparison-row {
+                grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+                min-width: 600px;
+            }
+
+            .comparison-header-cell,
+            .comparison-cell {
+                padding: 0.8rem 0.5rem;
+                font-size: 0.85rem;
+            }
+
+            .check-icon,
+            .cross-icon {
+                width: 24px;
+                height: 24px;
+                font-size: 0.85rem;
+            }
+
+            .lifestyle-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .lifestyle-left {
+                padding: 4rem 2rem;
+            }
+
+            .lifestyle-left h2 {
+                font-size: 2.5rem;
+            }
+
+            .lifestyle-right {
+                min-height: 400px;
+            }
+
+            .testimonials-section {
+                padding: 4rem 2rem;
+            }
+
+            .testimonials-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .testimonial-card {
+                min-width: 300px;
+                padding: 2rem;
+            }
+
+            .final-cta-section {
+                padding: 4rem 2rem;
+            }
+
+            .final-cta-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .final-cta-left {
+                text-align: center;
+            }
+
+            .final-cta-left h2 {
+                font-size: 2.2rem;
+            }
+
+            footer {
+                padding: 3rem 2rem 1.5rem;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: flex-start;
+            }
+
+            .footer-nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-start;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">neogreens</div>
+        <nav>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact Us</a>
+            <span class="coming-soon-btn">Coming Soon</span>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1>Here's to the New You</h1>
+                <p>One scoop of NeoGreens delivers 60+ nutrients—gentle, everyday support you can feel.</p>
+                <button class="cta-btn">Coming Soon</button>
+            </div>
+            <div class="hero-right">
+                <svg class="product-image" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="pouchGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#3a4d54;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#2d3c41;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#1f2d32;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="shadow">
+                            <feDropShadow dx="0" dy="10" stdDeviation="15" flood-opacity="0.5"/>
+                        </filter>
+                    </defs>
+                    <path d="M 120 80 Q 120 60 140 60 L 260 60 Q 280 60 280 80 L 290 500 Q 290 540 250 540 L 150 540 Q 110 540 110 500 Z" 
+                          fill="url(#pouchGradient)" filter="url(#shadow)"/>
+                    <rect x="130" y="40" width="140" height="25" rx="5" fill="#4a5d64"/>
+                    <ellipse cx="240" cy="250" rx="40" ry="120" fill="rgba(255,255,255,0.1)" transform="rotate(-15 240 250)"/>
+                    <text x="200" y="280" font-family="Arial" font-size="32" fill="white" text-anchor="middle" font-weight="300" transform="rotate(-90 200 280)">neogreens</text>
+                    <circle cx="200" cy="150" r="3" fill="rgba(255,255,255,0.6)"/>
+                    <circle cx="200" cy="450" r="3" fill="rgba(255,255,255,0.6)"/>
+                    <circle cx="250" cy="500" r="18" fill="rgba(100,200,150,0.3)" stroke="white" stroke-width="1"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <div class="features-bar">
+        <div class="feature">
+            <span class="feature-icon">🌾</span>
+            <span>Gluten-Free</span>
+        </div>
+        <span class="separator">•</span>
+        <div class="feature">
+            <span class="feature-icon">🌱</span>
+            <span>100% Vegan</span>
+        </div>
+        <span class="separator">•</span>
+        <div class="feature">
+            <span class="feature-icon">🍃</span>
+            <span>Organic</span>
+        </div>
+        <span class="separator">•</span>
+        <div class="feature">
+            <span class="feature-icon">⚗️</span>
+            <span>Zero Synthetic Nutrients</span>
+        </div>
+    </div>
+
+    <section class="benefits-section">
+        <div class="benefits-container">
+            <div class="benefits-left">
+                <h2>Backed by Nature. Built for Your Routine.</h2>
+                <p>NeoGreens goes where you go - from home to the office to the gym. One scoop a day will help you overcome all your wellness roadblocks with ease.</p>
+                <button class="cta-btn">Coming Soon</button>
+                <div class="benefits-left-image">
+                    <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="pouchGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3a4d54;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#2d3c41;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1f2d32;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <ellipse cx="200" cy="550" rx="180" ry="30" fill="rgba(0,0,0,0.1)"/>
+                        <path d="M 120 80 Q 120 60 140 60 L 260 60 Q 280 60 280 80 L 290 500 Q 290 540 250 540 L 150 540 Q 110 540 110 500 Z" 
+                              fill="url(#pouchGradient2)"/>
+                        <rect x="130" y="40" width="140" height="25" rx="5" fill="#4a5d64"/>
+                        <ellipse cx="240" cy="250" rx="40" ry="120" fill="rgba(255,255,255,0.1)" transform="rotate(-15 240 250)"/>
+                        <text x="200" y="280" font-family="Arial" font-size="32" fill="white" text-anchor="middle" font-weight="300" transform="rotate(-90 200 280)">neogreens</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="benefits-right">
+                <div class="benefit-card">
+                    <div class="benefit-header">
+                        <div class="benefit-icon">🧠</div>
+                        <h3>Feel Foggy or Unfocused?</h3>
+                    </div>
+                    <p>Designed to support mental clarity with B12 and adaptogens.</p>
+                    <div class="benefit-image">
+                        <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="600" height="300" fill="#e8d5c4"/>
+                            <rect x="50" y="50" width="200" height="200" rx="10" fill="#2d3c41" opacity="0.3"/>
+                            <circle cx="450" cy="150" r="80" fill="#7d9b7a" opacity="0.6"/>
+                            <rect x="350" y="120" width="80" height="120" rx="40" fill="#f5f5f5"/>
+                            <ellipse cx="390" cy="100" rx="40" ry="50" fill="#9bc19b" opacity="0.8"/>
+                            <circle cx="380" cy="160" r="10" fill="#5a7a5a"/>
+                            <text x="300" y="280" font-family="Arial" font-size="14" fill="#666">Mental Clarity Support</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-header">
+                        <div class="benefit-icon">🫧</div>
+                        <h3>Bloating or Indigestion?</h3>
+                    </div>
+                    <p>Aids digestion with probiotics and digestive enzymes.</p>
+                    <div class="benefit-image">
+                        <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="600" height="300" fill="#d4c4b8"/>
+                            <circle cx="150" cy="150" r="100" fill="#c9a87f" opacity="0.4"/>
+                            <rect x="350" y="80" width="100" height="140" rx="50" fill="#f5f5f5"/>
+                            <ellipse cx="400" cy="60" rx="45" ry="55" fill="#8bb88b" opacity="0.8"/>
+                            <circle cx="390" cy="120" r="12" fill="#5a7a5a"/>
+                            <path d="M 370 180 Q 400 200 430 180" stroke="#5a7a5a" stroke-width="3" fill="none"/>
+                            <text x="300" y="280" font-family="Arial" font-size="14" fill="#666">Digestive Support</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-header">
+                        <div class="benefit-icon">💪</div>
+                        <h3>Constant Energy Crashes?</h3>
+                    </div>
+                    <p>Sustained energy from natural sources without the jitters.</p>
+                    <div class="benefit-image">
+                        <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="600" height="300" fill="#c8d4d9"/>
+                            <rect x="80" y="100" width="150" height="100" rx="10" fill="#4a5d64" opacity="0.3"/>
+                            <circle cx="480" cy="140" r="90" fill="#a8c5a8" opacity="0.5"/>
+                            <rect x="370" y="100" width="90" height="130" rx="45" fill="#f5f5f5"/>
+                            <ellipse cx="415" cy="80" rx="42" ry="52" fill="#7db37d" opacity="0.8"/>
+                            <circle cx="405" cy="140" r="11" fill="#4a6a4a"/>
+                            <text x="300" y="280" font-family="Arial" font-size="14" fill="#666">Sustained Energy</text>
+                        </svg>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-icons-section">
+        <div class="benefits-icons-container">
+            <div class="benefit-icon-item">
+                <div class="benefit-icon-circle">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>Increased Energy Levels</h3>
+            </div>
+
+            <div class="benefit-icon-item">
+                <div class="benefit-icon-circle">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z" stroke-linejoin="round" stroke-linecap="round"/>
+                        <path d="M8 12c0-2 1-4 4-4s4 2 4 4-1 4-4 4-4-2-4-4z" stroke-linejoin="round" stroke-linecap="round"/>
+                        <path d="M12 12v6" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>Improved Gut Health</h3>
+            </div>
+
+            <div class="benefit-icon-item">
+                <div class="benefit-icon-circle">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2z" stroke-linejoin="round" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="3" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>Boosted Immunity</h3>
+            </div>
+
+            <div class="benefit-icon-item">
+                <div class="benefit-icon-circle">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke-linejoin="round" stroke-linecap="round"/>
+                        <path d="M8 12h8M12 8v8" stroke-linejoin="round" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="3" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>Natural Detox</h3>
+            </div>
+
+            <div class="benefit-icon-item">
+                <div class="benefit-icon-circle">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2v20M2 12h20" stroke-linejoin="round" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="8" stroke-linejoin="round" stroke-linecap="round"/>
+                        <path d="M8 8l8 8M16 8l-8 8" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>Daily Nourishment</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="one-scoop-section">
+        <div class="one-scoop-container">
+            <h2>One Scoop. 60+ Nutrients. It's That Easy.</h2>
+            <p>NeoGreens is built to take the confusion out of wellness. you get the essentials – no synthetic ingredients, harsh formulas, or hidden additives. just smart, science-backed nutrition that respects your time and your trust.</p>
+            <button class="cta-btn">Coming Soon</button>
+        </div>
+    </section>
+
+    <section class="comparison-section">
+        <div class="comparison-container">
+            <div class="comparison-table">
+                <div class="comparison-header">
+                    <div class="comparison-header-cell">Information</div>
+                    <div class="comparison-header-cell neogreens-col">neogreens</div>
+                    <div class="comparison-header-cell">Plant-based</div>
+                    <div class="comparison-header-cell">Animal-based</div>
+                    <div class="comparison-header-cell">Whey</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Probiotic content</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Organic nutrients</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Scientific backing transparency</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Taste profile</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Ingredient sourcing transparency</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Cognitive-enhancing ingredients</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Gut–Brain Axis support</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Avoids questionable fillers (e.g., gums, stevia)</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Sustainability</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Protein quality</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Allergen-free</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Digestibility</div>
+                    <div class="comparison-cell"><span class="check-icon">✓</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                    <div class="comparison-cell"><span class="cross-icon">✕</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lifestyle-hero">
+        <div class="lifestyle-left">
+            <h2>The Simple Solution to Modern Lifestyle Health Issues</h2>
+            <p>From long hours to missed meals, we understand how wellness gets pushed aside. NeoGreens is our answer to that. Backed by science, grounded in nature, and made to meet you where you are.</p>
+            <button class="cta-btn">Our Story</button>
+        </div>
+        <div class="lifestyle-right">
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#e0e0e0;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#f5f5f5;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="600" fill="url(#bgGradient)"/>
+                <ellipse cx="600" cy="300" rx="200" ry="250" fill="rgba(255,255,255,0.5)"/>
+                <rect x="450" y="200" width="150" height="250" rx="75" fill="rgba(100,100,100,0.1)"/>
+                <ellipse cx="525" cy="150" rx="60" ry="70" fill="rgba(139,195,139,0.6)"/>
+                <circle cx="515" cy="270" r="15" fill="rgba(90,90,90,0.3)"/>
+                <path d="M 480 350 Q 525 380 570 350" stroke="rgba(90,90,90,0.2)" stroke-width="4" fill="none"/>
+            </svg>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="testimonials-header">
+            <h2>What Choosing Better Looks Like</h2>
+            <p>Every Scoop. A Step Towards Better Living.</p>
+        </div>
+        <div class="testimonials-carousel">
+            <div class="testimonials-track" id="testimonialsTrack">
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="testimonial-text">
+                        <h4>"Finally, mental clarity that sticks with just one scoop."</h4>
+                        <p>Between work and workouts, my mind used to feel fogged by midday. NeoGreens changed the game. Now I'm sharp, calm, and focused even on the toughest days.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="25" cy="25" r="25" fill="#6db16d"/>
+                                <circle cx="25" cy="20" r="8" fill="white"/>
+                                <path d="M 10 45 Q 25 35 40 45" fill="white"/>
+                            </svg>
+                        </div>
+                        <span class="author-name">Krithi Koushal</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="testimonial-text">
+                        <h4>"No more bloating, only a lighter, happier gut."</h4>
+                        <p>I've tried everything for digestion, but nothing helped like NeoGreens. The probiotics and enzymes are gentle but mighty my stomach feels balanced, refreshed, and energized.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="25" cy="25" r="25" fill="#7da17d"/>
+                                <circle cx="25" cy="20" r="8" fill="white"/>
+                                <path d="M 10 45 Q 25 35 40 45" fill="white"/>
+                            </svg>
+                        </div>
+                        <span class="author-name">Midhun Roy</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="testimonial-text">
+                        <h4>"Reset my routine inside and out."</h4>
+                        <p>Ditching my multitabs for NeoGreens simplified my mornings. Just one scoop gives me gut support, clean energy, and focus. I feel more grounded and ready to tackle the day.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="25" cy="25" r="25" fill="#8bb88b"/>
+                                <circle cx="25" cy="20" r="8" fill="white"/>
+                                <path d="M 10 45 Q 25 35 40 45" fill="white"/>
+                            </svg>
+                        </div>
+                        <span class="author-name">Jennifer</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="testimonial-text">
+                        <h4>"From sluggish to unstoppable."</h4>
+                        <p>I was dragged down by sluggish mornings—lack of energy, poor focus, uncomfortable digestion. NeoGreens turned that around. One daily scoop, and I'm more alert, active, and resilient.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="25" cy="25" r="25" fill="#6db16d"/>
+                                <circle cx="25" cy="20" r="8" fill="white"/>
+                                <path d="M 10 45 Q 25 35 40 45" fill="white"/>
+                            </svg>
+                        </div>
+                        <span class="author-name">Rahul Harrison</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="testimonial-text">
+                        <h4>"One scoop, so many wins."</h4>
+                        <p>Travel, gym, work—NeoGreens travels with me. It's like a reset button for digestion, clearer mind, and more energy. Finally, a wellness routine that fits my life.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="25" cy="25" r="25" fill="#7da17d"/>
+                                <circle cx="25" cy="20" r="8" fill="white"/>
+                                <path d="M 10 45 Q 25 35 40 45" fill="white"/>
+                            </svg>
+                        </div>
+                        <span class="author-name">Emily Johnson</span>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-nav">
+                <button class="carousel-btn" onclick="scrollTestimonials('left')">‹</button>
+                <button class="carousel-btn" onclick="scrollTestimonials('right')">›</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta-section">
+        <div class="final-cta-container">
+            <div class="final-cta-left">
+                <h2>When You're Ready, NeoGreens is Here.</h2>
+                <p>One clean, simple habit to help you feel better every day.</p>
+                <button class="cta-btn">Coming Soon</button>
+            </div>
+            <div class="final-cta-right">
+                <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="pouchGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#3a4d54;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#2d3c41;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#1f2d32;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="200" cy="550" rx="180" ry="30" fill="rgba(0,0,0,0.1)"/>
+                    <path d="M 120 80 Q 120 60 140 60 L 260 60 Q 280 60 280 80 L 290 500 Q 290 540 250 540 L 150 540 Q 110 540 110 500 Z" 
+                          fill="url(#pouchGradient3)"/>
+                    <rect x="130" y="40" width="140" height="25" rx="5" fill="#4a5d64"/>
+                    <ellipse cx="240" cy="250" rx="40" ry="120" fill="rgba(255,255,255,0.1)" transform="rotate(-15 240 250)"/>
+                    <text x="200" y="280" font-family="Arial" font-size="32" fill="white" text-anchor="middle" font-weight="300" transform="rotate(-90 200 280)">neogreens</text>
+                    <circle cx="250" cy="500" r="18" fill="rgba(100,200,150,0.3)" stroke="white" stroke-width="1"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="footer-section">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-logo">neogreens</div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="17.5" cy="6.5" r="1.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="2" y="2" width="20" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <rect x="8" y="11" width="8" height="5"/>
+                            <circle cx="12" cy="7" r="2"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>  
+    </section>
+    
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-logo">neogreens</div>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="17.5" cy="6.5" r="1.5"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="none" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <rect x="8" y="11" width="8" height="5"/>
+                                <circle cx="12" cy="7" r="2"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <a href="#about">About Us</a>
+                    <a href="#contact">Contact Us</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    Copyright 2025 © NeoGreen All rights Reserved
+                </div>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms & Conditions</a>
+                    <a href="#return">Return Policy</a>
+                    <a href="#shipping">Shipping policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Testimonials carousel functionality
+        function scrollTestimonials(direction) {
+            const track = document.getElementById('testimonialsTrack');
+            const scrollAmount = 370;
+            if (direction === 'left') {
+                track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        // Scroll animation for benefit cards
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all benefit cards
+        document.addEventListener('DOMContentLoaded', () => {
+            const benefitCards = document.querySelectorAll('.benefit-card');
+            benefitCards.forEach((card, index) => {
+                // Add staggered delay for sequential appearance
+                card.style.transitionDelay = `${index * 0.2}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
